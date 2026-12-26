@@ -7,6 +7,7 @@ RewriteCond %{HTTP_HOST} ^www\.blancheneige\.co$ [NC]
 RewriteRule ^(.*)$ https://blancheneige.co/$1 [R=301,L]
 # adresse courte pour le QR code des etiquettes
 RewriteRule ^guide/?$ /#rituel [R=302,NE,L]
+RewriteRule ^en/guide/?$ /en/#rituel [R=302,NE,L]
 AddType image/webp .webp
 AddType font/woff2 .woff2
 AddDefaultCharset UTF-8
