@@ -1,5 +1,8 @@
 RewriteEngine On
 RewriteRule (^|/)\.git - [R=404,L]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^(.*)$ https://blancheneige.co/$1 [R=301,L]
 RewriteCond %{HTTP_HOST} ^www\.blancheneige\.co$ [NC]
 RewriteRule ^(.*)$ https://blancheneige.co/$1 [R=301,L]
 # adresse courte pour le QR code des etiquettes
