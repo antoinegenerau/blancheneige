@@ -23,11 +23,11 @@ $texte = str_replace("\r\n", "\n", $champ('message'));
 if ($nom === '' || $texte === '' || strlen($nom) > 400 || strlen($texte) > 20000) fin(422, 'vide');
 $profils = ['particulier' => 'Particulier', 'pro' => 'Caviste, bar ou restaurant', 'presse' => 'Presse', 'autre' => 'Autre'];
 $profil = $profils[$champ('profil')] ?? 'Autre';
-$langue = $champ('langue') === 'en' ? 'en' : 'fr';
+$langue = in_array($champ('langue'), ['en', 'de', 'es'], true) ? $champ('langue') : 'fr';
 
 $dossier = dirname(__DIR__) . '/blancheneige-contact';
 umask(0077);
-if (!is_dir($dossier) && !@mkdir($dossier, 0700)) fin(500, 'erreur');
+if (!is_dir($dossier) && !@mkdir($dossier, 0700) && !is_dir($dossier)) fin(500, 'erreur');
 
 // Au plus 5 messages par heure et par connexion, 100 par jour en tout. L'adresse IP n'est pas gardee, seulement une empreinte effacee apres un jour.
 $cle = $dossier . '/cle';
@@ -54,7 +54,7 @@ flock($h, LOCK_UN); fclose($h);
 
 $code = fn(string $x): string => '=?UTF-8?B?' . base64_encode($x) . '?=';
 $envoi = @mail(VERS, $code('Blanche Neige : message de ' . mb_strimwidth($nom, 0, 60, '…', 'UTF-8')),
-    chunk_split(base64_encode("Message reçu sur blancheneige.co\n\nNom : $nom\nE-mail : $mail\nProfil : $profil\nLangue : " . ($langue === 'en' ? 'anglais' : 'français') . "\n\n$texte\n")),
+    chunk_split(base64_encode("Message reçu sur blancheneige.co\n\nNom : $nom\nE-mail : $mail\nProfil : $profil\nLangue : " . ['fr' => 'français', 'en' => 'anglais', 'de' => 'allemand', 'es' => 'espagnol'][$langue] . "\n\n$texte\n")),
     ['From' => 'Blanche Neige <contact@blancheneige.co>', 'Reply-To' => $mail, 'MIME-Version' => '1.0', 'Content-Type' => 'text/plain; charset=UTF-8', 'Content-Transfer-Encoding' => 'base64'],
     '-fcontact@blancheneige.co');
 $envoi || $copie ? fin(200, 'ok') : fin(500, 'erreur');

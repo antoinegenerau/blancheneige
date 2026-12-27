@@ -17,11 +17,11 @@ if ($champ('site') !== '' || (int) $champ('duree') < 2) fin(200, 'ok');
 
 $mail = strtolower($champ('email'));
 if (strlen($mail) > 190 || !filter_var($mail, FILTER_VALIDATE_EMAIL) || !preg_match('/^[a-z0-9]/', $mail)) fin(422, 'adresse');
-$langue = $champ('langue') === 'en' ? 'en' : 'fr';
+$langue = in_array($champ('langue'), ['en', 'de', 'es'], true) ? $champ('langue') : 'fr';
 
 $dossier = dirname(__DIR__) . '/blancheneige-club';
 umask(0077);
-if (!is_dir($dossier) && !@mkdir($dossier, 0700)) fin(500, 'erreur');
+if (!is_dir($dossier) && !@mkdir($dossier, 0700) && !is_dir($dossier)) fin(500, 'erreur');
 
 // Au plus 5 envois par heure et par connexion, 300 par jour en tout. L'adresse IP n'est pas gardee, seulement une empreinte effacee apres un jour.
 $cle = $dossier . '/cle';

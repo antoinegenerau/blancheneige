@@ -8,6 +8,8 @@ RewriteRule ^(.*)$ https://blancheneige.co/$1 [R=301,L]
 # adresse courte pour le QR code des etiquettes
 RewriteRule ^guide/?$ /#rituel [R=302,NE,L]
 RewriteRule ^en/guide/?$ /en/#rituel [R=302,NE,L]
+RewriteRule ^de/guide/?$ /de/#rituel [R=302,NE,L]
+RewriteRule ^es/guide/?$ /es/#rituel [R=302,NE,L]
 AddType image/webp .webp
 AddType font/woff2 .woff2
 AddDefaultCharset UTF-8
