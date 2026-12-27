@@ -50,7 +50,7 @@ if (!$deja) {
 }
 fflush($f); flock($f, LOCK_UN); fclose($f);
 
-if (!$deja) @mail('contact@absinthes.co', 'Club Blanche Neige : nouvelle inscription',
+if (!$deja) @mail('antoine@blancheneige.co', 'Club Blanche Neige : nouvelle inscription',
     "Nouvelle inscription au club Blanche Neige.\n\nAdresse : $mail\nLangue : $langue\nDate : " . date('d/m/Y H:i') . "\n",
-    ['From' => 'Blanche Neige <club@blancheneige.co>', 'Content-Type' => 'text/plain; charset=UTF-8'], '-fclub@blancheneige.co');
+    ['From' => 'Blanche Neige <club@blancheneige.co>', 'Content-Type' => 'text/plain; charset=UTF-8'], '-fantoine@blancheneige.co');
 fin(200, 'ok');

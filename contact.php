@@ -2,7 +2,7 @@
 // Page de contact de blancheneige.co : envoie le message a la boite de la marque et en garde une copie un an.
 // Les copies sont au-dessus du dossier du site : aucune adresse web n'y mene, et le depot GitHub ne les contient pas.
 declare(strict_types=1);
-const VERS = 'contact@absinthes.co';
+const VERS = 'antoine@blancheneige.co';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
@@ -56,5 +56,5 @@ $code = fn(string $x): string => '=?UTF-8?B?' . base64_encode($x) . '?=';
 $envoi = @mail(VERS, $code('Blanche Neige : message de ' . mb_strimwidth($nom, 0, 60, '…', 'UTF-8')),
     chunk_split(base64_encode("Message reçu sur blancheneige.co\n\nNom : $nom\nE-mail : $mail\nProfil : $profil\nLangue : " . ['fr' => 'français', 'en' => 'anglais', 'de' => 'allemand', 'es' => 'espagnol'][$langue] . "\n\n$texte\n")),
     ['From' => 'Blanche Neige <contact@blancheneige.co>', 'Reply-To' => $mail, 'MIME-Version' => '1.0', 'Content-Type' => 'text/plain; charset=UTF-8', 'Content-Transfer-Encoding' => 'base64'],
-    '-fcontact@blancheneige.co');
+    '-f' . VERS);
 $envoi || $copie ? fin(200, 'ok') : fin(500, 'erreur');
