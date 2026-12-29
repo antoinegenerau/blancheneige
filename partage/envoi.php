@@ -3,7 +3,7 @@
 // Rien n'est publié ici : l'envoi est rangé AU-DESSUS du dossier du site et signalé par e-mail, photo jointe.
 declare(strict_types=1);
 require __DIR__ . '/commun.php';
-const SITES = ['https://absinthes.co', 'https://www.absinthes.co'];
+const SITES = ['https://absinthes.co', 'https://www.absinthes.co', 'https://blancheneige.co']; // le dernier : finir.html
 const MAX_PHOTO = 6 * 1024 * 1024;
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
