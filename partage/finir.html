@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Terminer l'envoi, Absinthes &amp; Co</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#4A5D3B;color:#fff;font:18px/1.55 system-ui,sans-serif}main{max-width:32em;padding:32px 24px}h1{font:400 34px/1.2 Georgia,serif;margin:0 0 12px}button{font:600 17px system-ui,sans-serif;padding:14px 24px;border:0;background:#DAB84C;color:#212A17;margin-top:12px;cursor:pointer}</style></head>
+<body><main><h1 id="h" role="status">Envoi en cours...</h1><p id="t">Votre photo et votre texte arrivent chez Absinthes &amp; Co.</p><button id="b" hidden>Revenir à la fiche</button></main>
+<script>
+// Ouverte par la fiche cocktail d'absinthes.co, qui lui confie l'envoi déjà rempli. N'accepte rien d'un autre site.
+const S='https://absinthes.co',$=i=>document.getElementById(i),dire=(h,t)=>{$('h').textContent=h;$('t').textContent=t;$('b').hidden=!window.opener};let vu=false;
+$('b').onclick=()=>window.close();
+addEventListener('message',async e=>{if(vu||e.origin!==S||e.source!==window.opener||!e.data||!Array.isArray(e.data.champs)||!(e.data.photo instanceof Blob))return;vu=true;
+const f=new FormData();for(const [k,v] of e.data.champs)f.append(String(k),String(v));f.append('photo',e.data.photo,'verre.jpg');let r='erreur';
+try{r=(await(await fetch('envoi.php',{method:'POST',body:f})).json()).etat}catch{}
+window.opener.postMessage({etat:r},S);
+if(r==='ok')dire("Merci, c'est bien arrivé",'Nous relisons votre partage, puis vous recevez votre code de 7 % par e-mail.');else dire("L'envoi n'a pas abouti",'Revenez à la fiche du cocktail : votre texte y est toujours.')});
+if(window.opener)window.opener.postMessage('pret',S);else dire('Rien à envoyer ici','Partagez votre verre depuis une fiche cocktail sur absinthes.co.');
+</script></body></html>
