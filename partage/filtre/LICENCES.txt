@@ -1,0 +1,3 @@
+face-api.js (Vladimir Mandic, Vincent Muehler) : licence MIT, https://github.com/vladmandic/face-api
+coco-ssd et TensorFlow.js (Google) : licence Apache 2.0, https://github.com/tensorflow/tfjs-models
+Le modele objets/poids.bin est la version ssdlite_mobilenet_v2 de coco-ssd, avec des poids reduits a 8 bits.
