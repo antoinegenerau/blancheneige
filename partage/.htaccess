@@ -1,0 +1,17 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule ^commun\.php$ - [F,L]
+AddType application/octet-stream .bin
+<IfModule mod_headers.c>
+<FilesMatch "\.(js|json|bin|jpg)$">
+Header set Access-Control-Allow-Origin "https://absinthes.co"
+Header set X-Robots-Tag "noindex"
+</FilesMatch>
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresByType application/javascript "access plus 30 days"
+ExpiresByType application/octet-stream "access plus 30 days"
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE application/javascript application/json application/octet-stream
+</IfModule>
